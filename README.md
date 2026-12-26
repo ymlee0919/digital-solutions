@@ -20,7 +20,7 @@ El sitio usa solo HTML5, CSS3 y JavaScript vanilla. No requiere build, `package.
 ├── public/
 │   ├── css/                    # tokens, base, layout, components, responsive
 │   ├── js/main.js              # nav móvil, año de copyright, formulario y preselección
-│   ├── fonts/                  # Manrope + DM Serif Display (.woff2) y licencias OFL
+│   ├── fonts/                  # Manrope variable 200–800 (.woff2) y licencia OFL
 │   └── imgs/                   # favicon, hero, retrato, og-ymlee.jpg y projects/
 ├── docs/                       # Especificación, plan y registro de progreso
 ├── static-web-server.exe       # Servidor estático opcional para vista previa local
@@ -92,7 +92,8 @@ Cada página tiene `title`, `meta description`, Open Graph y Twitter Card (`summ
 - Conservar los originales de `public/imgs/` como fuente. Los derivados WebP se usan con `<picture>`, fallback JPG, `srcset`/`sizes` y dimensiones explícitas.
 - El hero (`hero-736.webp`, 736×736) no lleva `loading="lazy"`, usa `fetchpriority="high"`; el resto de imágenes usan `loading="lazy"` y `decoding="async"`.
 - `og-ymlee.jpg` es la imagen social (500×500). No se generó ningún derivado adicional.
-- Fuentes autoalojadas en `public/fonts/`: Manrope variable 200–800 y DM Serif Display 400 (subset Latin), con `font-display: swap`, precarga en ambos HTML y licencias `OFL-Manrope.txt` / `OFL-DMSerifDisplay.txt`.
+- Fuentes autoalojadas en `public/fonts/`: Manrope variable 200–800 (.woff2) y licencia `OFL-Manrope.txt`.
+- Los archivos `dm-serif-display-latin-400.woff2` y `OFL-DMSerifDisplay.txt` fueron retirados del repositorio cuando se modernizó la dirección visual (solo Manrope para todo el sitio).
 - El favicon es el PNG existente en `public/imgs/favicon.png`.
 
 ## Despliegue en GitHub Pages
@@ -123,5 +124,5 @@ Seguimiento pendiente del propietario (no bloquea la publicación técnica):
 
 ## Licencias
 
-- Fuentes: SIL Open Font License 1.1; textos completos en `public/fonts/OFL-Manrope.txt` y `public/fonts/OFL-DMSerifDisplay.txt`.
+- Fuentes: SIL Open Font License 1.1; texto completo en `public/fonts/OFL-Manrope.txt`.
 - Imágenes y marca: activos del propietario del proyecto (YML Digital Solutions / Yuriesky Méndez Lee).

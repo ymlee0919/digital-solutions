@@ -3,21 +3,26 @@
    in public/js/main.js; keep both values in sync. */
 
 @media (min-width: 600px) {
-  .value-list,
+  .value-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
   .process-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--space-xl);
-    row-gap: var(--space-lg);
+    column-gap: 1.5rem;
+    row-gap: 2.25rem;
   }
 
   .about__facts {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-md);
+    gap: 0.75rem;
   }
 
   .contact-form .button {
     width: auto;
     justify-self: start;
+    padding-inline: 1.75rem;
   }
 }
 
@@ -33,12 +38,19 @@
 }
 
 @media (min-width: 900px) {
-  /* Header: inline navigation */
+  /* Header: sticky translucent bar with inline navigation */
+  .site-header {
+    position: sticky;
+    top: 0;
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    backdrop-filter: saturate(180%) blur(14px);
+  }
+
   .site-header__inner {
     grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-areas: "brand nav lang";
-    column-gap: clamp(1.25rem, 2.5vw, 2.5rem);
-    padding-block: 0.95rem;
+    column-gap: clamp(1.25rem, 2.5vw, 2.25rem);
+    padding-block: 0.75rem;
   }
 
   .nav-toggle {
@@ -56,30 +68,31 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
-    gap: 0.25rem clamp(1rem, 2vw, 1.75rem);
+    gap: 0.25rem clamp(0.35rem, 1vw, 0.75rem);
   }
 
   .site-nav a:not(.button) {
     min-height: 2.5rem;
+    padding: 0.4rem 0.8rem;
   }
 
   .site-nav .button {
     width: auto;
     min-height: 2.5rem;
     margin-top: 0;
-    padding: 0.55rem 1.05rem;
+    padding: 0.55rem 1.15rem;
     font-size: 0.8125rem;
   }
 
   .site-nav__list > li:last-child {
-    margin-left: 0.25rem;
+    margin-left: 0.5rem;
   }
 
   /* Section heading: asymmetric split */
   .section__header {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     column-gap: clamp(2rem, 5vw, 4.5rem);
-    align-items: baseline;
+    align-items: end;
   }
 
   .section__header .section__intro {
@@ -89,7 +102,7 @@
   /* Hero: asymmetric split */
   .hero__inner {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    column-gap: clamp(2.5rem, 1rem + 5vw, 5rem);
+    column-gap: clamp(2.5rem, 1rem + 4.5vw, 4.5rem);
   }
 
   .hero__content {
@@ -97,23 +110,25 @@
   }
 
   .hero__visual {
-    max-width: none;
+    max-width: 35rem;
+    justify-self: end;
   }
 
-  /* Services: editorial rows with deliverables column */
-  .service-item {
-    grid-template-columns: 4rem minmax(0, 1fr);
-    column-gap: clamp(1.5rem, 3vw, 3rem);
+  /* Services: two-column card grid with a two-column body */
+  .service-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.25rem, 2vw, 1.75rem);
   }
 
   .service-item__body {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 5fr);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
     grid-template-areas:
       "title deliverables"
       "description deliverables"
       "link deliverables";
-    column-gap: clamp(2rem, 5vw, 4.5rem);
-    row-gap: var(--space-md);
+    column-gap: clamp(1.5rem, 3vw, 2.25rem);
+    row-gap: 0.9rem;
+    grid-template-rows: auto 1fr auto;
     align-items: start;
   }
 
@@ -135,40 +150,41 @@
     align-self: start;
   }
 
-  /* Work: featured split and three secondary projects */
+  /* Work: featured card split plus three secondary cards */
   .project--featured {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    column-gap: clamp(2rem, 4.5vw, 4.5rem);
-    row-gap: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
-    align-items: start;
+    column-gap: clamp(1.5rem, 3vw, 2.5rem);
+    row-gap: 1.5rem;
+    align-items: center;
   }
 
   .project--featured .project__details {
     grid-column: 1 / -1;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: clamp(1.5rem, 3vw, 3rem);
-    row-gap: var(--space-md);
+    column-gap: clamp(1.5rem, 3vw, 2.5rem);
+    row-gap: 1rem;
   }
 
   .project-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: clamp(1.25rem, 2.5vw, 2.25rem);
+    gap: clamp(1.25rem, 2vw, 1.75rem);
   }
 
   /* About: portrait and biography */
   .about__inner {
     grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-    column-gap: clamp(2.5rem, 5vw, 5rem);
+    column-gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: center;
   }
 
   .about__portrait {
     max-width: none;
   }
 
-  /* Contact: introduction and form */
+  /* Contact: introduction and form card */
   .contact__inner {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    column-gap: clamp(2.5rem, 6vw, 5.5rem);
+    column-gap: clamp(2.5rem, 6vw, 5rem);
   }
 
   /* Footer: three columns */
@@ -185,9 +201,26 @@
 }
 
 @media (min-width: 1024px) {
-  .value-list,
+  .value-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  /* Process: four connected steps */
   .process-list {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    column-gap: clamp(1.5rem, 2.75vw, 2.75rem);
+    column-gap: 2rem;
+    row-gap: 0;
+  }
+
+  .process-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 1.3125rem;
+    left: 3.25rem;
+    right: -1.5rem;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, rgba(40, 87, 164, 0.35), rgba(40, 87, 164, 0.08));
   }
 }
