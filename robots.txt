@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ymlee0919.github.io/digital-solutions/sitemap.xml

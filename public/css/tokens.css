@@ -1,0 +1,68 @@
+/* YML Digital Solutions — Design tokens.
+   Editorial Business Studio: warm paper, ink typography, cobalt actions,
+   stone hairlines, and a restrained terracotta accent. */
+
+:root {
+  /* Color */
+  --color-paper: #F3F1EB;
+  --color-white: #FFFFFF;
+  --color-ink: #192B42;
+  --color-cobalt: #2857A4;
+  --color-cobalt-dark: #1F4685;
+  --color-stone: #D8D5CC;
+  --color-muted: #5F6B7C; /* Darkened from #687386 to meet AA on paper and white. */
+  --color-terracotta: #B95D40; /* Decorative / large numerals only. */
+
+  --color-text: var(--color-ink);
+  --color-text-muted: var(--color-muted);
+  --color-border: var(--color-stone);
+  --color-link: var(--color-cobalt);
+  --color-link-hover: var(--color-cobalt-dark);
+  --color-focus: var(--color-cobalt);
+
+  /* Typography */
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-display: "DM Serif Display", Georgia, "Times New Roman", serif;
+
+  --text-xs: clamp(0.75rem, 0.73rem + 0.1vw, 0.8125rem);
+  --text-sm: clamp(0.875rem, 0.85rem + 0.12vw, 0.9375rem);
+  --text-base: clamp(1rem, 0.97rem + 0.12vw, 1.0625rem);
+  --text-md: clamp(1.0625rem, 1.01rem + 0.25vw, 1.25rem);
+  --text-lg: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --text-xl: clamp(1.5rem, 1.32rem + 0.85vw, 2rem);
+  --text-2xl: clamp(1.875rem, 1.55rem + 1.55vw, 2.75rem);
+  --text-3xl: clamp(2.5rem, 1.85rem + 2.9vw, 4.25rem);
+
+  --leading-tight: 1.06;
+  --leading-heading: 1.14;
+  --leading-body: 1.65;
+  --tracking-tight: -0.02em;
+  --tracking-wide: 0.12em;
+
+  /* Spacing */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  --gutter: clamp(1.25rem, 0.9rem + 2.2vw, 2.5rem);
+  --section-space: clamp(4rem, 2.75rem + 5vw, 7.5rem);
+  --content-width: 1200px;
+
+  /* Borders, radii, motion */
+  --border-hairline: 1px solid var(--color-border);
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+
+  --duration-fast: 150ms;
+  --ease-out: ease-out;
+
+  /* Layering */
+  --z-header: 10;
+  --z-skip: 100;
+}

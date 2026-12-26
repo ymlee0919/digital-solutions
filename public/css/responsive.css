@@ -1,0 +1,193 @@
+/* YML Digital Solutions — Responsive adjustments.
+   Mobile-first enhancements. The 900px navigation breakpoint is mirrored
+   in public/js/main.js; keep both values in sync. */
+
+@media (min-width: 600px) {
+  .value-list,
+  .process-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-xl);
+    row-gap: var(--space-lg);
+  }
+
+  .about__facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-md);
+  }
+
+  .contact-form .button {
+    width: auto;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 899px) {
+  /* Progressive enhancement: only collapse the menu when JS is active. */
+  .site-header.nav-enhanced .site-nav {
+    display: none;
+  }
+
+  .site-header.nav-enhanced.nav-open .site-nav {
+    display: block;
+  }
+}
+
+@media (min-width: 900px) {
+  /* Header: inline navigation */
+  .site-header__inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "brand nav lang";
+    column-gap: clamp(1.25rem, 2.5vw, 2.5rem);
+    padding-block: 0.95rem;
+  }
+
+  .nav-toggle {
+    display: none;
+  }
+
+  .site-nav {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .site-nav__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.25rem clamp(1rem, 2vw, 1.75rem);
+  }
+
+  .site-nav a:not(.button) {
+    min-height: 2.5rem;
+  }
+
+  .site-nav .button {
+    width: auto;
+    min-height: 2.5rem;
+    margin-top: 0;
+    padding: 0.55rem 1.05rem;
+    font-size: 0.8125rem;
+  }
+
+  .site-nav__list > li:last-child {
+    margin-left: 0.25rem;
+  }
+
+  /* Section heading: asymmetric split */
+  .section__header {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: baseline;
+  }
+
+  .section__header .section__intro {
+    justify-self: end;
+  }
+
+  /* Hero: asymmetric split */
+  .hero__inner {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(2.5rem, 1rem + 5vw, 5rem);
+  }
+
+  .hero__content {
+    max-width: none;
+  }
+
+  .hero__visual {
+    max-width: none;
+  }
+
+  /* Services: editorial rows with deliverables column */
+  .service-item {
+    grid-template-columns: 4rem minmax(0, 1fr);
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+  }
+
+  .service-item__body {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 5fr);
+    grid-template-areas:
+      "title deliverables"
+      "description deliverables"
+      "link deliverables";
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+    row-gap: var(--space-md);
+    align-items: start;
+  }
+
+  .service-item__title {
+    grid-area: title;
+  }
+
+  .service-item__description {
+    grid-area: description;
+  }
+
+  .service-item__deliverables {
+    grid-area: deliverables;
+  }
+
+  .service-item__body .link-arrow {
+    grid-area: link;
+    justify-self: start;
+    align-self: start;
+  }
+
+  /* Work: featured split and three secondary projects */
+  .project--featured {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: clamp(2rem, 4.5vw, 4.5rem);
+    row-gap: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+    align-items: start;
+  }
+
+  .project--featured .project__details {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+    row-gap: var(--space-md);
+  }
+
+  .project-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(1.25rem, 2.5vw, 2.25rem);
+  }
+
+  /* About: portrait and biography */
+  .about__inner {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    column-gap: clamp(2.5rem, 5vw, 5rem);
+  }
+
+  .about__portrait {
+    max-width: none;
+  }
+
+  /* Contact: introduction and form */
+  .contact__inner {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(2.5rem, 6vw, 5.5rem);
+  }
+
+  /* Footer: three columns */
+  .site-footer__inner {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr);
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .site-footer__meta {
+    align-items: flex-end;
+    text-align: right;
+  }
+}
+
+@media (min-width: 1024px) {
+  .value-list,
+  .process-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 2.75vw, 2.75rem);
+  }
+}
