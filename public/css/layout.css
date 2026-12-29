@@ -118,7 +118,7 @@
 .hero {
   overflow: clip;
   padding-top: clamp(2.75rem, 2rem + 3.5vw, 5.5rem);
-  background: linear-gradient(180deg, #edf3fc 0%, #ffffff 72%);
+  background: linear-gradient(180deg, #f7faff 0%, var(--color-tint) 100%);
 }
 
 .hero::before {
