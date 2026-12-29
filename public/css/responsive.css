@@ -187,6 +187,27 @@
     column-gap: clamp(2.5rem, 6vw, 5rem);
   }
 
+  /* Policy pages: header, sticky table of contents, and document body */
+  .policy-page .policy {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: clamp(2.5rem, 5vw, 5rem);
+  }
+
+  .policy__header {
+    grid-column: 1 / -1;
+  }
+
+  .policy__toc {
+    position: sticky;
+    top: 6rem;
+    max-height: calc(100vh - 7.5rem);
+    overflow-y: auto;
+  }
+
+  .policy__section h2[id] {
+    scroll-margin-top: 6rem;
+  }
+
   /* Footer: three columns */
   .site-footer__inner {
     grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr);

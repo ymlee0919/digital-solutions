@@ -11,9 +11,17 @@ El sitio usa solo HTML5, CSS3 y JavaScript vanilla. No requiere build, `package.
 
 ```text
 /
-├── index.html                  # Landing EN (9 secciones + #privacy)
+├── index.html                  # Landing EN (9 secciones)
+├── privacy/
+│   └── index.html              # Política de privacidad (EN)
+├── confidentiality/
+│   └── index.html              # Política de trabajo y confidencialidad (EN)
 ├── es/
-│   └── index.html              # Landing ES (misma estructura e IDs)
+│   ├── index.html              # Landing ES (misma estructura e IDs)
+│   ├── privacidad/
+│   │   └── index.html          # Política de privacidad (ES)
+│   └── confidencialidad/
+│       └── index.html          # Política de trabajo y confidencialidad (ES)
 ├── 404.html                    # Página no encontrada (enlaces absolutos a /digital-solutions/)
 ├── robots.txt                  # Allow + Sitemap absoluto
 ├── sitemap.xml                 # URLs EN/ES con alternates hreflang y lastmod
@@ -22,7 +30,7 @@ El sitio usa solo HTML5, CSS3 y JavaScript vanilla. No requiere build, `package.
 │   ├── js/main.js              # nav móvil, año de copyright, formulario y preselección
 │   ├── fonts/                  # Manrope variable 200–800 (.woff2) y licencia OFL
 │   └── imgs/                   # favicon, hero, retrato, og-ymlee.jpg y projects/
-├── docs/                       # Especificación, plan y registro de progreso
+├── docs/                       # Especificación, plan, progreso y fuentes Markdown de privacidad/
 ├── static-web-server.exe       # Servidor estático opcional para vista previa local
 ├── server-config.toml          # Configuración de ejemplo de static-web-server
 └── README.md
@@ -40,6 +48,8 @@ Desde la raíz del repositorio:
 
 - `http://localhost:8080/` → página en inglés.
 - `http://localhost:8080/es/` → página en español.
+- `http://localhost:8080/privacy/` y `http://localhost:8080/confidentiality/` → políticas legales en inglés.
+- `http://localhost:8080/es/privacidad/` y `http://localhost:8080/es/confidencialidad/` → políticas legales en español.
 - `http://localhost:8080/404.html` → página 404.
 
 ### Simular la subruta de GitHub Pages (`/digital-solutions/`)
@@ -59,7 +69,7 @@ Abrir `http://localhost:8080/digital-solutions/` y `http://localhost:8080/digita
 
 ### URLs, SEO y redes sociales
 
-Las URLs canónicas están fijadas a la publicación de GitHub Pages (`https://ymlee0919.github.io/digital-solutions/` y `/es/`). Si cambia el dominio, el nombre del repositorio o la ruta de publicación, actualizar en ambos HTML:
+Las URLs canónicas están fijadas a la publicación de GitHub Pages (`https://ymlee0919.github.io/digital-solutions/` y `/es/`; las páginas legales usan `/privacy/`, `/confidentiality/`, `/es/privacidad/` y `/es/confidencialidad/`). Si cambia el dominio, el nombre del repositorio o la ruta de publicación, actualizar en todos los HTML:
 
 - `canonical`, `alternate hreflang` (`en`, `es`, `x-default`) y `og:url`.
 - `og:image` y `twitter:image` (URL absoluta de `public/imgs/og-ymlee.jpg`).
@@ -79,13 +89,15 @@ Cada página tiene `title`, `meta description`, Open Graph y Twitter Card (`summ
   `https://submit-form.com/GfgqjiC99`.
 - Es la única fuente de verdad: si `action` está vacío, `public/js/main.js` desactiva el fieldset y el botón e impide envíos, sin mostrar éxito simulado. No hay claves privadas en el cliente.
 - Con endpoint activo, el JS añade validación accesible, estado de carga, envío con `fetch` (`FormData` + `Accept: application/json`), éxito solo tras confirmación del proveedor, error con datos conservados, timeout de 15 s y prevención de doble envío. Sin JavaScript, el envío nativo HTML a Formspark funciona como fallback.
-- Cambiar de proveedor implica actualizar `action`, el comportamiento/aceptación de respuesta en `main.js` si difiere, y el texto de privacidad `#privacy`; después probar un envío real y revisar la bandeja y las notificaciones del proveedor.
+- Cambiar de proveedor implica actualizar `action`, el comportamiento/aceptación de respuesta en `main.js` si difiere, y la Política de privacidad (`/privacy/` y `/es/privacidad/`) junto con su fuente en `docs/privacy/`; después probar un envío real y revisar la bandeja y las notificaciones del proveedor.
 
-### Contacto directo y privacidad
+### Contacto directo y políticas legales
 
-- Email: `ymlee0919@gmail.com` (enlaces `mailto:` en Contact y en `#privacy`).
+- Email: `ymlee0919@gmail.com` (enlaces `mailto:` en Contact, en las políticas legales y en el footer).
 - WhatsApp: `+53 5488 1372` → `https://wa.me/5354881372` (pestaña nueva con `rel="noopener noreferrer"` y aviso accesible).
-- Política de privacidad: sección `#privacy` en ambos idiomas, enlazada desde el footer y junto al formulario. Vigencia mostrada: 26 de diciembre de 2026. Identifica a Formspark / Trampoline Software SRL (Bélgica) como proveedor, el almacenamiento en el EEE (Irlanda y Alemania), enlace a su política y eliminación de envíos en Formspark en un plazo máximo de 12 meses. Actualizarla si cambia el proveedor, los datos tratados o el plazo.
+- Política de privacidad: `/privacy/` (EN) y `/es/privacidad/` (ES), enlazada desde el footer y junto al formulario. Vigencia: 29 de diciembre de 2026. Identifica a Formspark / Trampoline Software SRL (Bélgica) como proveedor, el almacenamiento en el EEE (Irlanda y Alemania), enlace a su política, conservación y eliminación de envíos en Formspark en un plazo máximo de 12 meses, y el tratamiento de datos por cuenta de clientes.
+- Política de trabajo y confidencialidad: `/confidentiality/` (EN) y `/es/confidencialidad/` (ES), enlazada desde el footer, desde el índice de cada política y desde el apartado 6 de la Política de privacidad.
+- Las cuatro páginas legales son HTML estático generado a partir de los documentos Markdown de `docs/privacy/` (sin paso de build en el repositorio). Si cambia el proveedor, los datos tratados, los plazos o las prácticas de trabajo, actualizar primero esos documentos y después las páginas HTML correspondientes.
 
 ### Imágenes y fuentes
 
