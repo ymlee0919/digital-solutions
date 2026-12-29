@@ -316,6 +316,7 @@
 
     const groups = [
       { selector: '.section__header', stagger: 0 },
+      { selector: '.commitment-item', stagger: 70 },
       { selector: '.value-item', stagger: 70 },
       { selector: '.service-item', stagger: 80 },
       { selector: '.project--featured', stagger: 0 },

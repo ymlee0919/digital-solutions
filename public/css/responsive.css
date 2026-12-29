@@ -26,6 +26,14 @@
   }
 }
 
+@media (min-width: 768px) {
+  .commitment-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 0.6rem + 1vw, 1.5rem);
+    max-width: none;
+  }
+}
+
 @media (max-width: 899px) {
   /* Progressive enhancement: only collapse the menu when JS is active. */
   .site-header.nav-enhanced .site-nav {
