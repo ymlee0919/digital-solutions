@@ -34,12 +34,7 @@
   <link rel="stylesheet" href="../public/css/components.css">
   <link rel="stylesheet" href="../public/css/responsive.css">
   <script src="../public/js/main.js" defer></script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K59RQ7G5"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-  </script>
+  <script src="../public/js/consent.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al contenido principal</a>
@@ -557,10 +552,27 @@
         <div class="site-footer__legal">
           <p><a href="privacidad/">Política de privacidad</a></p>
           <p><a href="confidencialidad/">Política de trabajo y confidencialidad</a></p>
+          <p><button class="footer-legal-button" type="button" data-cookie-preferences>Preferencias de cookies</button></p>
         </div>
         <p class="site-footer__copyright">© <span data-current-year>2026</span> YML Digital Solutions.</p>
       </div>
     </div>
   </footer>
+
+  <section class="cookie-consent" id="cookie-consent" data-cookie-consent aria-labelledby="cookie-consent-title" aria-describedby="cookie-consent-description" hidden>
+    <div class="cookie-consent__panel">
+      <div class="cookie-consent__content">
+        <h2 class="cookie-consent__title" id="cookie-consent-title" tabindex="-1">Privacidad y cookies</h2>
+        <p class="cookie-consent__description" id="cookie-consent-description">Utilizamos cookies de analítica de Google Analytics para comprender cómo se utiliza nuestro sitio y mejorar su funcionamiento. Puedes aceptar o rechazar esta medición. Consulta nuestra <a href="privacidad/">Política de privacidad</a> para obtener más información.</p>
+        <p class="cookie-consent__status" data-consent-status="granted" hidden>Las cookies de analítica están aceptadas actualmente. Selecciona Rechazar para retirar el consentimiento.</p>
+        <p class="cookie-consent__status" data-consent-status="denied" hidden>Las cookies de analítica están rechazadas actualmente. Puedes aceptarlas en cualquier momento.</p>
+      </div>
+      <div class="cookie-consent__actions">
+        <button class="button button--secondary cookie-consent__button" type="button" data-consent-choice="denied">Rechazar</button>
+        <button class="button button--secondary cookie-consent__button" type="button" data-consent-choice="granted">Aceptar analítica</button>
+        <button class="cookie-consent__close" type="button" data-consent-close hidden>Cerrar</button>
+      </div>
+    </div>
+  </section>
 </body>
 </html>

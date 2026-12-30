@@ -27,7 +27,9 @@ El sitio usa solo HTML5, CSS3 y JavaScript vanilla. No requiere build, `package.
 ├── sitemap.xml                 # URLs EN/ES con alternates hreflang y lastmod
 ├── public/
 │   ├── css/                    # tokens, base, layout, components, responsive
-│   ├── js/main.js              # nav móvil, año de copyright, formulario y preselección
+│   ├── js/
+│   │   ├── main.js             # nav móvil, año de copyright, formulario y preselección
+│   │   └── consent.js          # consentimiento de cookies y carga condicional de GA4
 │   ├── fonts/                  # Manrope variable 200–800 (.woff2) y licencia OFL
 │   └── imgs/                   # favicon, hero, retrato, og-ymlee.jpg y projects/
 ├── docs/                       # Especificación, plan, progreso y fuentes Markdown de privacidad/
@@ -95,9 +97,20 @@ Cada página tiene `title`, `meta description`, Open Graph y Twitter Card (`summ
 
 - Email: `ymlee0919@gmail.com` (enlaces `mailto:` en Contact, en las políticas legales y en el footer).
 - WhatsApp: `+53 5488 1372` → `https://wa.me/5354881372` (pestaña nueva con `rel="noopener noreferrer"` y aviso accesible).
-- Política de privacidad: `/privacy/` (EN) y `/es/privacidad/` (ES), enlazada desde el footer y junto al formulario. Vigencia: 29 de diciembre de 2026. Identifica a Formspark / Trampoline Software SRL (Bélgica) como proveedor, el almacenamiento en el EEE (Irlanda y Alemania), enlace a su política, conservación y eliminación de envíos en Formspark en un plazo máximo de 12 meses, y el tratamiento de datos por cuenta de clientes.
+- Política de privacidad: `/privacy/` (EN) y `/es/privacidad/` (ES), enlazada desde el footer y junto al formulario. Vigencia: 29 de diciembre de 2026. Identifica a Formspark / Trampoline Software SRL (Bélgica) como proveedor, el almacenamiento en el EEE (Irlanda y Alemania), enlace a su política, conservación y eliminación de envíos en Formspark en un plazo máximo de 12 meses, el tratamiento de datos por cuenta de clientes y el uso opcional de Google Analytics 4 con retención declarada de 14 meses.
 - Política de trabajo y confidencialidad: `/confidentiality/` (EN) y `/es/confidencialidad/` (ES), enlazada desde el footer, desde el índice de cada política y desde el apartado 6 de la Política de privacidad.
 - Las cuatro páginas legales son HTML estático generado a partir de los documentos Markdown de `docs/privacy/` (sin paso de build en el repositorio). Si cambia el proveedor, los datos tratados, los plazos o las prácticas de trabajo, actualizar primero esos documentos y después las páginas HTML correspondientes.
+
+### Consentimiento de cookies y Google Analytics 4
+
+- Implementación propia y bilingüe en `public/js/consent.js`, cargada en todas las páginas. No usa plataformas externas de consentimiento ni dependencias adicionales.
+- El aviso y el panel de preferencias están en el HTML de cada página con el texto ya traducido; el JS solo gestiona el estado, el foco, el teclado y la carga de GA4. En la primera visita, el aviso aparece 3 segundos después de completarse la carga de la página (`NOTICE_DELAY_MS`); el botón de preferencias del footer sigue abriéndolo de inmediato y cancela el temporizador.
+- El identificador de medición está centralizado en `consent.js`: `G-EGPP5GH6D9`. No hay etiquetas de Google Tag Manager ni códigos de GA4 en los HTML. Si cambia el identificador, actualizar esa constante y las políticas de privacidad si corresponde.
+- La preferencia se guarda en `localStorage` con la clave `yml_cookie_consent` y el formato `{ version, analytics, updatedAt }`, donde `analytics` es `granted` o `denied`. La versión actual es `1` y la revisión se establece a los 180 días (aproximadamente seis meses). Para cambiar la caducidad, ajustar `CONSENT_MAX_AGE_DAYS`; si cambia la estructura, incrementar `CONSENT_VERSION` para solicitar una nueva decisión.
+- GA4 no se descarga ni ejecuta antes de aceptar. Al aceptar se guarda la preferencia, se inicializa `dataLayer`/`gtag`, se aplica Basic Consent Mode v2 (`analytics_storage: granted`; `ad_storage`, `ad_user_data` y `ad_personalization: denied`), se configura la medición y se inserta `gtag.js` una sola vez.
+- Rechazar no crea `dataLayer`, `gtag`, cookies ni solicitudes a Google. Si `localStorage` no está disponible, no se asume consentimiento: GA4 permanece bloqueado hasta que el visitante decida y la próxima página vuelve a preguntar.
+- El botón **Cookie preferences / Preferencias de cookies** del footer abre el panel con el estado actual, permite aceptar o rechazar y guarda el cambio de inmediato. Al retirar una aceptación se guarda `denied`, se actualiza el consentimiento a denegado, se activa `window['ga-disable-G-EGPP5GH6D9']` y se eliminan las cookies `_ga` y `_ga_*` accesibles del host y rutas actuales. No se pueden recuperar los datos ya recibidos por Google ni eliminar cookies inaccesibles o de otros dominios; no se tocan cookies de otros servicios.
+- Configuración de GA4 que debe revisarse manualmente en la plataforma (no se puede verificar desde el repositorio): retención de datos de usuarios y eventos en **14 meses**, Google Signals desactivado, personalización de anuncios desactivada, recopilación de datos proporcionados por usuarios desactivada, ninguna vinculación con Google Ads y revisión de la medición mejorada. La retención declarada en ambas políticas debe coincidir con la configurada en GA4.
 
 ### Imágenes y fuentes
 

@@ -34,12 +34,7 @@
   <link rel="stylesheet" href="../public/css/components.css">
   <link rel="stylesheet" href="../public/css/responsive.css">
   <script src="../public/js/main.js" defer></script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K59RQ7G5"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-  </script>
+  <script src="../public/js/consent.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -112,6 +107,7 @@
             <p>I may collect personal information in different circumstances:</p>
             <p><strong>When you contact me:</strong> When you reach out by email, WhatsApp, or through the website contact form, I may receive your name, email address, phone number, business name, service of interest, and any other information you choose to include in your message.</p>
             <p><strong>Technical information:</strong> When using the contact form, the Formspark provider may process technical data such as your IP address and request metadata, which are necessary to prevent spam and maintain service security.</p>
+            <p>When visitors accept analytics cookies, technical and browsing information is collected through Google Analytics 4, including pages visited, interactions, device type, browser, operating system, and approximate geographical location.</p>
             <p><strong>During service delivery:</strong> When working on a project, I may have access to personal or business information provided by the client or required to develop, configure, or maintain the contracted solution.</p>
             <p>Access to this information is limited to what is necessary to perform the agreed work.</p>
           </section>
@@ -133,6 +129,7 @@
             <p>The contact form uses <strong>Formspark</strong>, operated by Trampoline Software SRL (Belgium), which processes and stores submissions on my behalf and delivers them via email.</p>
             <p>According to the provider, submissions are stored within the European Economic Area, specifically in Ireland and Germany.</p>
             <p>You can review its terms in the <a href="https://formspark.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">Formspark Privacy Policy<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+            <p><strong>Google LLC</strong>, through Google Analytics 4, for collecting and analyzing website usage statistics, only when the visitor has accepted analytics cookies.</p>
             <p>I may also use other technology providers to develop and maintain websites and applications, including hosting, storage, infrastructure, code management, and analytics services.</p>
             <p>These providers may process technical or personal information when necessary to deliver their services. I aim to limit the information shared and use only the services required for each activity.</p>
             <p>The use of external services may also be subject to their own privacy policies and terms.</p>
@@ -164,17 +161,33 @@
             <p>Inquiries that do not result in a contracted project are deleted, including submissions stored in Formspark, within a maximum period of 12 months.</p>
             <p>Information related to contracted projects may be retained throughout the service period and afterward for as long as necessary to fulfill contractual, administrative, or legal obligations, address potential claims, or maintain relevant records.</p>
             <p>Data processed on behalf of a client is deleted or returned in accordance with the client's instructions and agreed terms, unless there is a legal obligation to retain it.</p>
+            <p>Google Analytics user-level and event data are subject to the retention period configured in the platform, currently 14 months. Aggregated statistical reports may be retained in accordance with the service terms.</p>
           </section>
           <section class="policy__section">
             <h2 id="section-8">8. Cookies and Analytics</h2>
-            <p>This website currently does not use analytics cookies or advertising trackers.</p>
-            <p>The use of external services, such as WhatsApp, may be subject to the technologies and privacy policies of their respective providers.</p>
-            <p>If analytics, advertising, or other tracking technologies are introduced in the future, I will update this policy and provide any information or consent mechanisms required.</p>
+            <p>This website uses Google Analytics 4 (GA4), a web analytics service provided by Google, to understand how visitors use the website and to improve its content, functionality, and browsing experience.</p>
+            <p>The analytics service is not activated automatically when visitors access the website. Google Analytics is loaded only after the visitor expressly accepts the use of analytics cookies through the consent notice available on the website.</p>
+            <p>If the visitor rejects these cookies, Google Analytics is not loaded and no browsing data is sent to this service.</p>
+            <p>When the visitor accepts analytics cookies, Google Analytics may collect technical and usage information, including:</p>
+            <ul>
+              <li>Pages visited and actions taken while browsing the website.</li>
+              <li>Date, time, and approximate duration of visits.</li>
+              <li>Browser, device, and operating system information.</li>
+              <li>Approximate geographical location, such as country or city.</li>
+              <li>Pseudonymous identifiers used to distinguish browsers and sessions.</li>
+            </ul>
+            <p>Google Analytics uses first-party cookies, such as <code>_ga</code> and other measurement-related cookies, to recognize browsers and maintain session information. The lifespan of these cookies may vary depending on the service configuration and browser restrictions.</p>
+            <p>Google may use IP addresses during the collection process to obtain approximate geographical information and provide basic service functionality. The processing of IP addresses depends on the visitor's location and the applicable Google Analytics terms. Google states that raw IP addresses are discarded after use and are not directly associated with user identifiers in Analytics reports.</p>
+            <p>We use this information exclusively for statistical purposes and to analyze website performance. We do not currently use Google Analytics for personalized advertising or remarketing.</p>
+            <p>The collected data is processed by Google in accordance with its terms and privacy policies. For more information, please visit <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+            <p>Visitors may accept or reject analytics cookies through the consent notice. They may also change or withdraw their decision later through the cookie preferences link available on the website. Withdrawing consent stops new measurements, but it does not delete data that Google has already received.</p>
+            <p>Visitors can also restrict or block cookies through their browser settings.</p>
           </section>
           <section class="policy__section">
             <h2 id="section-9">9. International Data Transfers</h2>
             <p>Some technology providers may store or process information in countries other than the country of residence of the individuals involved.</p>
             <p>Where international transfers of personal data occur, I will seek to ensure that they comply with applicable legal requirements and include appropriate safeguards where necessary.</p>
+            <p>The use of Google Analytics may involve processing information in infrastructure located in different countries where Google or its service providers operate. Such processing is subject to Google's applicable terms, privacy policies, and safeguards.</p>
           </section>
           <section class="policy__section">
             <h2 id="section-10">10. Your Privacy Rights</h2>
@@ -238,10 +251,27 @@
         <div class="site-footer__legal">
           <p><a href="./" aria-current="page">Privacy Policy</a></p>
           <p><a href="../confidentiality/">Work and Confidentiality Policy</a></p>
+          <p><button class="footer-legal-button" type="button" data-cookie-preferences>Cookie preferences</button></p>
         </div>
         <p class="site-footer__copyright">© <span data-current-year>2026</span> YML Digital Solutions.</p>
       </div>
     </div>
   </footer>
+
+  <section class="cookie-consent" id="cookie-consent" data-cookie-consent aria-labelledby="cookie-consent-title" aria-describedby="cookie-consent-description" hidden>
+    <div class="cookie-consent__panel">
+      <div class="cookie-consent__content">
+        <h2 class="cookie-consent__title" id="cookie-consent-title" tabindex="-1">Privacy and cookies</h2>
+        <p class="cookie-consent__description" id="cookie-consent-description">We use Google Analytics cookies to understand how our website is used and improve its performance. You can accept or reject this analytics tracking. Please read our <a href="./">Privacy Policy</a> for more information.</p>
+        <p class="cookie-consent__status" data-consent-status="granted" hidden>Analytics cookies are currently accepted. Select Reject to withdraw your consent.</p>
+        <p class="cookie-consent__status" data-consent-status="denied" hidden>Analytics cookies are currently rejected. You can accept them at any time.</p>
+      </div>
+      <div class="cookie-consent__actions">
+        <button class="button button--secondary cookie-consent__button" type="button" data-consent-choice="denied">Reject</button>
+        <button class="button button--secondary cookie-consent__button" type="button" data-consent-choice="granted">Accept analytics</button>
+        <button class="cookie-consent__close" type="button" data-consent-close hidden>Close</button>
+      </div>
+    </div>
+  </section>
 </body>
 </html>

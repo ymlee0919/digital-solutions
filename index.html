@@ -34,12 +34,7 @@
   <link rel="stylesheet" href="public/css/components.css">
   <link rel="stylesheet" href="public/css/responsive.css">
   <script src="public/js/main.js" defer></script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K59RQ7G5"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-  </script>
+  <script src="public/js/consent.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -557,10 +552,27 @@
         <div class="site-footer__legal">
           <p><a href="privacy/">Privacy Policy</a></p>
           <p><a href="confidentiality/">Work and Confidentiality Policy</a></p>
+          <p><button class="footer-legal-button" type="button" data-cookie-preferences>Cookie preferences</button></p>
         </div>
         <p class="site-footer__copyright">© <span data-current-year>2026</span> YML Digital Solutions.</p>
       </div>
     </div>
   </footer>
+
+  <section class="cookie-consent" id="cookie-consent" data-cookie-consent aria-labelledby="cookie-consent-title" aria-describedby="cookie-consent-description" hidden>
+    <div class="cookie-consent__panel">
+      <div class="cookie-consent__content">
+        <h2 class="cookie-consent__title" id="cookie-consent-title" tabindex="-1">Privacy and cookies</h2>
+        <p class="cookie-consent__description" id="cookie-consent-description">We use Google Analytics cookies to understand how our website is used and improve its performance. You can accept or reject this analytics tracking. Please read our <a href="privacy/">Privacy Policy</a> for more information.</p>
+        <p class="cookie-consent__status" data-consent-status="granted" hidden>Analytics cookies are currently accepted. Select Reject to withdraw your consent.</p>
+        <p class="cookie-consent__status" data-consent-status="denied" hidden>Analytics cookies are currently rejected. You can accept them at any time.</p>
+      </div>
+      <div class="cookie-consent__actions">
+        <button class="button button--secondary cookie-consent__button" type="button" data-consent-choice="denied">Reject</button>
+        <button class="button button--secondary cookie-consent__button" type="button" data-consent-choice="granted">Accept analytics</button>
+        <button class="cookie-consent__close" type="button" data-consent-close hidden>Close</button>
+      </div>
+    </div>
+  </section>
 </body>
 </html>

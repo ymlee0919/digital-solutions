@@ -1138,7 +1138,8 @@
   color: var(--color-white);
 }
 
-.site-footer__legal a {
+.site-footer__legal a,
+.site-footer__legal button {
   color: var(--color-on-dark-muted);
   font-size: var(--text-sm);
   font-weight: 600;
@@ -1147,8 +1148,133 @@
   text-underline-offset: 0.25em;
 }
 
-.site-footer__legal a:hover {
+.site-footer__legal button {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  line-height: 1.65;
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.site-footer__legal a:hover,
+.site-footer__legal button:hover {
   color: var(--color-white);
+}
+
+/* Cookie consent notice and preferences panel */
+body.cookie-consent-open {
+  padding-bottom: var(--consent-panel-space, 0px);
+}
+
+.cookie-consent {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--z-consent);
+  padding: 0 var(--gutter) max(0.75rem, env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+.cookie-consent__panel {
+  pointer-events: auto;
+  display: grid;
+  gap: 0.9rem;
+  width: min(100%, var(--content-width));
+  margin-inline: auto;
+  padding: 1rem clamp(1rem, 2vw, 1.35rem);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background-color: rgba(255, 255, 255, 0.98);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-md);
+}
+
+.cookie-consent__content {
+  display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.cookie-consent__title {
+  font-size: var(--text-md);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.cookie-consent__description {
+  max-width: 72ch;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+
+.cookie-consent__description a {
+  color: var(--color-cobalt);
+  font-weight: 700;
+}
+
+.cookie-consent__status {
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.cookie-consent__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cookie-consent__button {
+  flex: 1 1 9.5rem;
+  min-height: 2.75rem;
+  padding: 0.65rem 1rem;
+}
+
+.cookie-consent__close {
+  flex: 0 0 auto;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.6rem;
+  border: 0;
+  background: transparent;
+  color: var(--color-cobalt);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.cookie-consent__close:hover {
+  color: var(--color-cobalt-dark);
+}
+
+@media (min-width: 760px) {
+  .cookie-consent__panel {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 1.25rem;
+  }
+
+  .cookie-consent__actions {
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+  }
+
+  .cookie-consent__button {
+    flex: 0 0 auto;
+    min-width: 8.5rem;
+    padding-inline: 1.1rem;
+  }
 }
 
 .site-footer__copyright {
