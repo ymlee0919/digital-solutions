@@ -1105,6 +1105,13 @@
 }
 
 /* Footer */
+.site-footer__logo {
+  display: block;
+  width: auto;
+  height: clamp(6rem, 4.5rem + 1.5vw, 3.625rem);
+  margin-bottom: var(--space-xs);
+}
+
 .site-footer__name {
   color: var(--color-white);
   font-family: var(--font-body);
