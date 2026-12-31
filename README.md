@@ -4,6 +4,8 @@ Sitio web comercial estático y bilingüe (inglés/español) de **YML Digital So
 
 - Inglés: `https://ymlee0919.github.io/digital-solutions/`
 - Español: `https://ymlee0919.github.io/digital-solutions/es/`
+- Contacto EN: `https://ymlee0919.github.io/digital-solutions/contact/`
+- Contacto ES: `https://ymlee0919.github.io/digital-solutions/es/contacto/`
 
 El sitio usa solo HTML5, CSS3 y JavaScript vanilla. No requiere build, `package.json`, frameworks ni backend propio.
 
@@ -12,12 +14,16 @@ El sitio usa solo HTML5, CSS3 y JavaScript vanilla. No requiere build, `package.
 ```text
 /
 ├── index.html                  # Landing EN (9 secciones)
+├── contact/
+│   └── index.html              # Página de contacto (EN)
 ├── privacy/
 │   └── index.html              # Política de privacidad (EN)
 ├── confidentiality/
 │   └── index.html              # Política de trabajo y confidencialidad (EN)
 ├── es/
 │   ├── index.html              # Landing ES (misma estructura e IDs)
+│   ├── contacto/
+│   │   └── index.html          # Página de contacto (ES)
 │   ├── privacidad/
 │   │   └── index.html          # Política de privacidad (ES)
 │   └── confidencialidad/
@@ -28,7 +34,8 @@ El sitio usa solo HTML5, CSS3 y JavaScript vanilla. No requiere build, `package.
 ├── public/
 │   ├── css/                    # tokens, base, layout, components, responsive
 │   ├── js/
-│   │   ├── main.js             # nav móvil, año de copyright, formulario y preselección
+│   │   ├── main.js             # nav móvil, año de copyright y animaciones de scroll
+│   │   ├── contact.js          # preselección, validación y envío del formulario
 │   │   └── consent.js          # consentimiento de cookies y carga condicional de GA4
 │   ├── fonts/                  # Manrope variable 200–800 (.woff2) y licencia OFL
 │   └── imgs/                   # favicon, hero, retrato, og-ymlee.jpg y projects/
@@ -38,7 +45,7 @@ El sitio usa solo HTML5, CSS3 y JavaScript vanilla. No requiere build, `package.
 └── README.md
 ```
 
-Los HTML usan rutas relativas (`public/...` desde `index.html`; `../public/...` desde `es/index.html`). Solo `404.html` usa rutas absolutas `/digital-solutions/...`, porque GitHub Pages puede servirla desde cualquier profundidad.
+Los HTML usan rutas relativas (`public/...` desde `index.html`; `../public/...` desde `contact/`, `privacy/`, `confidentiality/` y `es/index.html`; `../../public/...` desde `es/contacto/`, `es/privacidad/` y `es/confidencialidad/`). Solo `404.html` usa rutas absolutas `/digital-solutions/...`, porque GitHub Pages puede servirla desde cualquier profundidad.
 
 ## Vista previa local
 
@@ -50,6 +57,7 @@ Desde la raíz del repositorio:
 
 - `http://localhost:8080/` → página en inglés.
 - `http://localhost:8080/es/` → página en español.
+- `http://localhost:8080/contact/` y `http://localhost:8080/es/contacto/` → páginas de contacto.
 - `http://localhost:8080/privacy/` y `http://localhost:8080/confidentiality/` → políticas legales en inglés.
 - `http://localhost:8080/es/privacidad/` y `http://localhost:8080/es/confidencialidad/` → políticas legales en español.
 - `http://localhost:8080/404.html` → página 404.
@@ -65,13 +73,13 @@ Copy-Item .\404.html $preview -Force
 .\static-web-server.exe --root $preview --port 8080 --page404 404.html
 ```
 
-Abrir `http://localhost:8080/digital-solutions/` y `http://localhost:8080/digital-solutions/es/`. Una ruta inexistente bajo `/digital-solutions/`, por ejemplo `/digital-solutions/no-existe/`, devuelve la página 404.
+Abrir `http://localhost:8080/digital-solutions/`, `http://localhost:8080/digital-solutions/es/`, `http://localhost:8080/digital-solutions/contact/` y `http://localhost:8080/digital-solutions/es/contacto/`. Una ruta inexistente bajo `/digital-solutions/`, por ejemplo `/digital-solutions/no-existe/`, devuelve la página 404.
 
 ## Configuración
 
 ### URLs, SEO y redes sociales
 
-Las URLs canónicas están fijadas a la publicación de GitHub Pages (`https://ymlee0919.github.io/digital-solutions/` y `/es/`; las páginas legales usan `/privacy/`, `/confidentiality/`, `/es/privacidad/` y `/es/confidencialidad/`). Si cambia el dominio, el nombre del repositorio o la ruta de publicación, actualizar en todos los HTML:
+Las URLs canónicas están fijadas a la publicación de GitHub Pages (`https://ymlee0919.github.io/digital-solutions/` y `/es/`; contacto en `/contact/` y `/es/contacto/`; las páginas legales usan `/privacy/`, `/confidentiality/`, `/es/privacidad/` y `/es/confidencialidad/`). Si cambia el dominio, el nombre del repositorio o la ruta de publicación, actualizar en todos los HTML:
 
 - `canonical`, `alternate hreflang` (`en`, `es`, `x-default`) y `og:url`.
 - `og:image` y `twitter:image` (URL absoluta de `public/imgs/og-ymlee.jpg`).
@@ -87,15 +95,16 @@ Cada página tiene `title`, `meta description`, Open Graph y Twitter Card (`summ
 
 ### Formulario de contacto
 
-- Proveedor: Formspark. El endpoint público está en el atributo `action` del `<form>` en `index.html` y `es/index.html`:
+- Proveedor: Formspark. El endpoint público está en el atributo `action` del `<form>` en `contact/index.html` y `es/contacto/index.html`:
   `https://submit-form.com/GfgqjiC99`.
-- Es la única fuente de verdad: si `action` está vacío, `public/js/main.js` desactiva el fieldset y el botón e impide envíos, sin mostrar éxito simulado. No hay claves privadas en el cliente.
-- Con endpoint activo, el JS añade validación accesible, estado de carga, envío con `fetch` (`FormData` + `Accept: application/json`), éxito solo tras confirmación del proveedor, error con datos conservados, timeout de 15 s y prevención de doble envío. Sin JavaScript, el envío nativo HTML a Formspark funciona como fallback.
-- Cambiar de proveedor implica actualizar `action`, el comportamiento/aceptación de respuesta en `main.js` si difiere, y la Política de privacidad (`/privacy/` y `/es/privacidad/`) junto con su fuente en `docs/privacy/`; después probar un envío real y revisar la bandeja y las notificaciones del proveedor.
+- Es la única fuente de verdad: si `action` está vacío, `public/js/contact.js` desactiva el fieldset y el botón e impide envíos, sin mostrar éxito simulado. No hay claves privadas en el cliente.
+- `public/js/contact.js` se carga solo en las páginas de contacto. Con endpoint activo añade validación accesible, estado de carga, envío con `fetch` (`FormData` + `Accept: application/json`), éxito solo tras confirmación del proveedor, error con datos conservados, timeout de 15 s y prevención de doble envío. Sin JavaScript, el envío nativo HTML a Formspark funciona como fallback.
+- Preselección de servicio: los enlaces de servicios de la página principal usan `?service=website`, `automation`, `application` o `ecommerce`; `contact.js` los asigna mediante lista blanca a los valores del selector. Los enlaces genéricos no preseleccionan nada y los valores inválidos se ignoran. El canonical de la página de contacto no incluye parámetros.
+- Cambiar de proveedor implica actualizar `action`, el comportamiento/aceptación de respuesta en `contact.js` si difiere, y la Política de privacidad (`/privacy/` y `/es/privacidad/`) junto con su fuente en `docs/privacy/`; después probar un envío real y revisar la bandeja y las notificaciones del proveedor.
 
 ### Contacto directo y políticas legales
 
-- Email: `ymlee0919@gmail.com` (enlaces `mailto:` en Contact, en las políticas legales y en el footer).
+- Email: `ymlee0919@gmail.com` (enlaces `mailto:` en la página de contacto, en la CTA de la página principal, en las políticas legales y en el footer).
 - WhatsApp: `+53 5488 1372` → `https://wa.me/5354881372` (pestaña nueva con `rel="noopener noreferrer"` y aviso accesible).
 - Política de privacidad: `/privacy/` (EN) y `/es/privacidad/` (ES), enlazada desde el footer y junto al formulario. Vigencia: 29 de diciembre de 2026. Identifica a Formspark / Trampoline Software SRL (Bélgica) como proveedor, el almacenamiento en el EEE (Irlanda y Alemania), enlace a su política, conservación y eliminación de envíos en Formspark en un plazo máximo de 12 meses, el tratamiento de datos por cuenta de clientes y el uso opcional de Google Analytics 4 con retención declarada de 14 meses.
 - Política de trabajo y confidencialidad: `/confidentiality/` (EN) y `/es/confidencialidad/` (ES), enlazada desde el footer, desde el índice de cada política y desde el apartado 6 de la Política de privacidad.
@@ -140,6 +149,12 @@ Comprobaciones realizadas el 2026-12-26 sirviendo el sitio bajo `/digital-soluti
 - Formulario: validación, carga, éxito y error verificados en ambos idiomas con endpoint simulado; no se realizaron envíos reales a Formspark durante esta QA.
 - Lighthouse (EN/ES, móvil y escritorio, ejecuciones aisladas): 100 en rendimiento, accesibilidad, buenas prácticas y SEO.
 - Enlaces externos comprobados: Black Eagle Removal, Livan Ricardo, política de privacidad de Formspark y `wa.me` respondieron HTTP 200.
+
+Actualización 2026-12-30 (página de contacto):
+
+- Chrome headless bajo `/digital-solutions/`: preselección por `?service=`, conservación del parámetro al cambiar de idioma, validación, estados de envío/éxito/error/timeout, prevención de doble envío, navegación móvil y sin desbordamiento horizontal entre 320 y 1440 px en inicio, contacto y privacidad EN/ES.
+- Comprobación estática de los 9 HTML: enlaces y anclas, IDs únicos, canonical/hreflang, sitemap, carga de `contact.js` solo en las páginas de contacto, ausencia de Turnstile y estructura del fallback HTML sin JS: 0 errores.
+- Los envíos se probaron con `fetch` simulado; no se enviaron consultas reales a Formspark.
 
 Seguimiento pendiente del propietario (no bloquea la publicación técnica):
 

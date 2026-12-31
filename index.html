@@ -53,7 +53,7 @@
           <li><a href="#services">Services</a></li>
           <li><a href="#work">Work</a></li>
           <li><a href="#about">About</a></li>
-          <li><a class="button button--primary" href="#contact">Let's talk</a></li>
+          <li><a class="button button--primary" href="contact/">Let's talk</a></li>
         </ul>
       </nav>
 
@@ -75,7 +75,7 @@
           <h1 id="hero-title" class="hero__title">Your business deserves more than just a Facebook page.</h1>
           <p class="hero__lead">A professional website gives your business a place of its own online that works alongside your social channels. I build clear, responsive websites and practical digital solutions that help small businesses present their services, connect with customers, and work more efficiently.</p>
           <div class="hero__actions">
-            <a class="button button--primary" href="#contact">Let's discuss your project</a>
+            <a class="button button--primary" href="contact/">Let's discuss your project</a>
             <a class="button button--secondary" href="#work">Explore my work</a>
           </div>
           <p class="hero__note">Independent software engineer · 15+ years of experience</p>
@@ -192,7 +192,7 @@
                 <li>Contact forms and inquiry flows</li>
                 <li>Foundational on-page SEO</li>
               </ul>
-              <a class="link-arrow" href="#contact" data-interest="business-website">Discuss a website <span aria-hidden="true">→</span></a>
+              <a class="link-arrow" href="contact/?service=website">Discuss a website <span aria-hidden="true">→</span></a>
             </div>
           </li>
           <li class="service-item">
@@ -208,7 +208,7 @@
                 <li>Workflow improvements</li>
                 <li>Repetitive-task automation</li>
               </ul>
-              <a class="link-arrow" href="#contact" data-interest="business-automation">Discuss an automation <span aria-hidden="true">→</span></a>
+              <a class="link-arrow" href="contact/?service=automation">Discuss an automation <span aria-hidden="true">→</span></a>
             </div>
           </li>
           <li class="service-item">
@@ -224,7 +224,7 @@
                 <li>Internal business systems</li>
                 <li>Custom reports and data views</li>
               </ul>
-              <a class="link-arrow" href="#contact" data-interest="custom-web-application">Discuss a custom application <span aria-hidden="true">→</span></a>
+              <a class="link-arrow" href="contact/?service=application">Discuss a custom application <span aria-hidden="true">→</span></a>
             </div>
           </li>
           <li class="service-item">
@@ -240,7 +240,7 @@
                 <li>Administrative product management</li>
                 <li>Integration with selected third-party services</li>
               </ul>
-              <a class="link-arrow" href="#contact" data-interest="e-commerce">Discuss an online store <span aria-hidden="true">→</span></a>
+              <a class="link-arrow" href="contact/?service=ecommerce">Discuss an online store <span aria-hidden="true">→</span></a>
             </div>
           </li>
         </ol>
@@ -467,61 +467,19 @@
       </div>
     </section>
 
-    <!-- Contact -->
-    <section id="contact" class="section contact" aria-labelledby="contact-title">
-      <div class="container contact__inner">
-        <div class="contact__intro">
-          <h2 id="contact-title" class="section__title">Let's talk about your business.</h2>
-          <p class="section__intro">Tell me a little about your business and what you have in mind. I'll review your message and get back to you to discuss the next step.</p>
-          <div class="contact-direct">
-            <p class="contact-direct__label">Prefer to write directly?</p>
-            <ul class="contact-direct__list">
-              <li><a href="mailto:ymlee0919@gmail.com">Email: ymlee0919@gmail.com</a></li>
-              <li><a href="https://wa.me/5354881372" target="_blank" rel="noopener noreferrer">WhatsApp: +53 5488 1372<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-            </ul>
+    <!-- Contact CTA -->
+    <section id="contact" class="section contact contact-cta" aria-labelledby="contact-title">
+      <div class="container contact-cta__inner">
+        <div class="contact-cta__content">
+          <h2 id="contact-title" class="section__title contact-cta__title">
+            Have a project in mind?
+            <span class="contact-cta__highlight">Let's make it happen.</span>
+          </h2>
+          <p class="contact-cta__description">Tell me about your business, your goals, and what you'd like to improve. I'll help you explore the right digital solution.</p>
+          <div class="contact-cta__actions">
+            <a class="button button--primary" href="contact/">Let's discuss your project</a>
           </div>
         </div>
-
-        <form class="contact-form" id="contact-form" method="post" action="https://submit-form.com/GfgqjiC99">
-          <fieldset class="contact-form__fields">
-            <legend class="visually-hidden">Project inquiry</legend>
-            <div class="form-field">
-              <label for="name">Name</label>
-              <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="name-error">
-              <p class="form-field__error" id="name-error" data-error-required="Enter your name."></p>
-            </div>
-            <div class="form-field">
-              <label for="business">Business name <span class="form-field__optional">(optional)</span></label>
-              <input id="business" name="business" type="text" autocomplete="organization" maxlength="120">
-            </div>
-            <div class="form-field">
-              <label for="email">Email</label>
-              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="email-error">
-              <p class="form-field__error" id="email-error" data-error-required="Enter your email address." data-error-invalid="Enter a valid email address."></p>
-            </div>
-            <div class="form-field">
-              <label for="service">What do you need?</label>
-              <select id="service" name="service" required aria-describedby="service-error">
-                <option value="" selected disabled>Select an option</option>
-                <option value="business-website">Business website</option>
-                <option value="business-automation">Business automation</option>
-                <option value="custom-web-application">Custom web application</option>
-                <option value="e-commerce">E-commerce solution</option>
-                <option value="not-sure">Not sure yet</option>
-              </select>
-              <p class="form-field__error" id="service-error" data-error-required="Select a service."></p>
-            </div>
-            <div class="form-field">
-              <label for="message">Tell me about your project</label>
-              <textarea id="message" name="message" rows="6" maxlength="5000" required aria-describedby="message-error"></textarea>
-              <p class="form-field__error" id="message-error" data-error-required="Tell me a little about your project."></p>
-            </div>
-            <button class="button button--primary" type="submit" data-idle-label="Send Project Inquiry" data-loading-label="Sending…">Send Project Inquiry</button>
-          </fieldset>
-          <p class="form-status" id="form-status" role="status" aria-live="polite" data-sending="Sending your message…" data-success="Thank you. Your message has been sent, and I'll get back to you by email."></p>
-          <p class="form-status form-status--error" id="form-error" role="alert" data-validation="Please check the highlighted fields and try again." data-submit="Something went wrong and your message was not sent. Please try again or contact me directly by email or WhatsApp." data-timeout="The request took too long. Please try again or contact me directly by email or WhatsApp."></p>
-          <p class="form-privacy">I'll only use the information you share to respond to your inquiry. <a href="privacy/">Read the privacy policy</a>.</p>
-        </form>
       </div>
     </section>
   </main>
@@ -539,7 +497,7 @@
           <li><a href="#services">Services</a></li>
           <li><a href="#work">Work</a></li>
           <li><a href="#about">About</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="contact/">Contact</a></li>
         </ul>
       </nav>
 

@@ -53,7 +53,7 @@
           <li><a href="#services">Servicios</a></li>
           <li><a href="#work">Proyectos</a></li>
           <li><a href="#about">Sobre mí</a></li>
-          <li><a class="button button--primary" href="#contact">Hablemos</a></li>
+          <li><a class="button button--primary" href="contacto/">Hablemos</a></li>
         </ul>
       </nav>
 
@@ -75,7 +75,7 @@
           <h1 id="hero-title" class="hero__title">Tu negocio merece algo más que una página de Facebook.</h1>
           <p class="hero__lead">Un sitio web profesional le da a tu negocio un espacio propio en Internet que complementa tus redes sociales. Desarrollo sitios web claros y adaptables, además de soluciones digitales prácticas que ayudan a los pequeños negocios a presentar sus servicios, conectar con sus clientes y trabajar de manera más eficiente.</p>
           <div class="hero__actions">
-            <a class="button button--primary" href="#contact">Hablemos de tu proyecto</a>
+            <a class="button button--primary" href="contacto/">Hablemos de tu proyecto</a>
             <a class="button button--secondary" href="#work">Ver proyectos</a>
           </div>
           <p class="hero__note">Desarrollador de software independiente · Más de 15 años de experiencia</p>
@@ -192,7 +192,7 @@
                 <li>Formularios de contacto y flujos de consulta</li>
                 <li>Optimización SEO básica en cada página</li>
               </ul>
-              <a class="link-arrow" href="#contact" data-interest="business-website">Hablar sobre un sitio web <span aria-hidden="true">→</span></a>
+              <a class="link-arrow" href="contacto/?service=website">Hablar sobre un sitio web <span aria-hidden="true">→</span></a>
             </div>
           </li>
           <li class="service-item">
@@ -208,7 +208,7 @@
                 <li>Mejoras en flujos de trabajo</li>
                 <li>Automatización de tareas repetitivas</li>
               </ul>
-              <a class="link-arrow" href="#contact" data-interest="business-automation">Hablar sobre una automatización <span aria-hidden="true">→</span></a>
+              <a class="link-arrow" href="contacto/?service=automation">Hablar sobre una automatización <span aria-hidden="true">→</span></a>
             </div>
           </li>
           <li class="service-item">
@@ -224,7 +224,7 @@
                 <li>Sistemas internos para el negocio</li>
                 <li>Informes y vistas de datos personalizadas</li>
               </ul>
-              <a class="link-arrow" href="#contact" data-interest="custom-web-application">Hablar sobre una aplicación a medida <span aria-hidden="true">→</span></a>
+              <a class="link-arrow" href="contacto/?service=application">Hablar sobre una aplicación a medida <span aria-hidden="true">→</span></a>
             </div>
           </li>
           <li class="service-item">
@@ -240,7 +240,7 @@
                 <li>Gestión administrativa de productos</li>
                 <li>Integración con servicios de terceros seleccionados</li>
               </ul>
-              <a class="link-arrow" href="#contact" data-interest="e-commerce">Hablar sobre una tienda en línea <span aria-hidden="true">→</span></a>
+              <a class="link-arrow" href="contacto/?service=ecommerce">Hablar sobre una tienda en línea <span aria-hidden="true">→</span></a>
             </div>
           </li>
         </ol>
@@ -467,61 +467,19 @@
       </div>
     </section>
 
-    <!-- Contacto -->
-    <section id="contact" class="section contact" aria-labelledby="contact-title">
-      <div class="container contact__inner">
-        <div class="contact__intro">
-          <h2 id="contact-title" class="section__title">Hablemos de tu negocio.</h2>
-          <p class="section__intro">Cuéntame un poco sobre tu negocio y lo que necesitas. Revisaré tu mensaje y me pondré en contacto contigo para conversar sobre los próximos pasos.</p>
-          <div class="contact-direct">
-            <p class="contact-direct__label">¿Prefieres escribir directamente?</p>
-            <ul class="contact-direct__list">
-              <li><a href="mailto:ymlee0919@gmail.com">Correo: ymlee0919@gmail.com</a></li>
-              <li><a href="https://wa.me/5354881372" target="_blank" rel="noopener noreferrer">WhatsApp: +53 5488 1372<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a></li>
-            </ul>
+    <!-- CTA de contacto -->
+    <section id="contact" class="section contact contact-cta" aria-labelledby="contact-title">
+      <div class="container contact-cta__inner">
+        <div class="contact-cta__content">
+          <h2 id="contact-title" class="section__title contact-cta__title">
+            ¿Tienes un proyecto en mente?
+            <span class="contact-cta__highlight">Hagámoslo realidad.</span>
+          </h2>
+          <p class="contact-cta__description">Cuéntame sobre tu negocio, tus objetivos y lo que te gustaría mejorar. Te ayudaré a encontrar la solución digital adecuada.</p>
+          <div class="contact-cta__actions">
+            <a class="button button--primary" href="contacto/">Hablemos de tu proyecto</a>
           </div>
         </div>
-
-        <form class="contact-form" id="contact-form" method="post" action="https://submit-form.com/GfgqjiC99">
-          <fieldset class="contact-form__fields">
-            <legend class="visually-hidden">Consulta de proyecto</legend>
-            <div class="form-field">
-              <label for="name">Nombre</label>
-              <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="name-error">
-              <p class="form-field__error" id="name-error" data-error-required="Escribe tu nombre."></p>
-            </div>
-            <div class="form-field">
-              <label for="business">Nombre del negocio <span class="form-field__optional">(opcional)</span></label>
-              <input id="business" name="business" type="text" autocomplete="organization" maxlength="120">
-            </div>
-            <div class="form-field">
-              <label for="email">Correo electrónico</label>
-              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="email-error">
-              <p class="form-field__error" id="email-error" data-error-required="Escribe tu correo electrónico." data-error-invalid="Escribe un correo electrónico válido."></p>
-            </div>
-            <div class="form-field">
-              <label for="service">¿Qué necesitas?</label>
-              <select id="service" name="service" required aria-describedby="service-error">
-                <option value="" selected disabled>Selecciona una opción</option>
-                <option value="business-website">Sitio web para mi negocio</option>
-                <option value="business-automation">Automatización de procesos</option>
-                <option value="custom-web-application">Aplicación web a medida</option>
-                <option value="e-commerce">Solución de comercio electrónico</option>
-                <option value="not-sure">Todavía no lo tengo claro</option>
-              </select>
-              <p class="form-field__error" id="service-error" data-error-required="Selecciona un servicio."></p>
-            </div>
-            <div class="form-field">
-              <label for="message">Cuéntame sobre tu proyecto</label>
-              <textarea id="message" name="message" rows="6" maxlength="5000" required aria-describedby="message-error"></textarea>
-              <p class="form-field__error" id="message-error" data-error-required="Cuéntame un poco sobre tu proyecto."></p>
-            </div>
-            <button class="button button--primary" type="submit" data-idle-label="Enviar consulta" data-loading-label="Enviando…">Enviar consulta</button>
-          </fieldset>
-          <p class="form-status" id="form-status" role="status" aria-live="polite" data-sending="Enviando tu mensaje…" data-success="Gracias. Tu mensaje se ha enviado y te responderé por correo electrónico."></p>
-          <p class="form-status form-status--error" id="form-error" role="alert" data-validation="Revisa los campos destacados e inténtalo de nuevo." data-submit="Algo salió mal y tu mensaje no se envió. Inténtalo de nuevo o contáctame directamente por correo electrónico o WhatsApp." data-timeout="La solicitud tardó demasiado. Inténtalo de nuevo o contáctame directamente por correo electrónico o WhatsApp."></p>
-          <p class="form-privacy">Solo usaré la información que compartas para responder a tu consulta. <a href="privacidad/">Lee la política de privacidad</a>.</p>
-        </form>
       </div>
     </section>
   </main>
@@ -539,7 +497,7 @@
           <li><a href="#services">Servicios</a></li>
           <li><a href="#work">Proyectos</a></li>
           <li><a href="#about">Sobre mí</a></li>
-          <li><a href="#contact">Contacto</a></li>
+          <li><a href="contacto/">Contacto</a></li>
         </ul>
       </nav>
 

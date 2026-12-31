@@ -19,6 +19,10 @@
     gap: 0.75rem;
   }
 
+  .form-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .contact-form .button {
     width: auto;
     justify-self: start;
@@ -189,10 +193,21 @@
     max-width: none;
   }
 
-  /* Contact: introduction and form card */
-  .contact__inner {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    column-gap: clamp(2.5rem, 6vw, 5rem);
+  /* Contact page: asymmetric intro and alternative contact */
+  .contact-page__intro-inner {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: end;
+  }
+
+  .contact-page__lead {
+    justify-self: end;
+  }
+
+  .contact-page__alt-inner {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
   }
 
   /* Policy pages: header, sticky table of contents, and document body */

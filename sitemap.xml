@@ -3,42 +3,56 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://ymlee0919.github.io/digital-solutions/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ymlee0919.github.io/digital-solutions/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://ymlee0919.github.io/digital-solutions/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ymlee0919.github.io/digital-solutions/"/>
   </url>
   <url>
     <loc>https://ymlee0919.github.io/digital-solutions/es/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ymlee0919.github.io/digital-solutions/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://ymlee0919.github.io/digital-solutions/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ymlee0919.github.io/digital-solutions/"/>
   </url>
   <url>
+    <loc>https://ymlee0919.github.io/digital-solutions/contact/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ymlee0919.github.io/digital-solutions/contact/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ymlee0919.github.io/digital-solutions/es/contacto/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ymlee0919.github.io/digital-solutions/contact/"/>
+  </url>
+  <url>
+    <loc>https://ymlee0919.github.io/digital-solutions/es/contacto/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ymlee0919.github.io/digital-solutions/contact/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ymlee0919.github.io/digital-solutions/es/contacto/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ymlee0919.github.io/digital-solutions/contact/"/>
+  </url>
+  <url>
     <loc>https://ymlee0919.github.io/digital-solutions/privacy/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ymlee0919.github.io/digital-solutions/privacy/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://ymlee0919.github.io/digital-solutions/es/privacidad/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ymlee0919.github.io/digital-solutions/privacy/"/>
   </url>
   <url>
     <loc>https://ymlee0919.github.io/digital-solutions/es/privacidad/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ymlee0919.github.io/digital-solutions/privacy/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://ymlee0919.github.io/digital-solutions/es/privacidad/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ymlee0919.github.io/digital-solutions/privacy/"/>
   </url>
   <url>
     <loc>https://ymlee0919.github.io/digital-solutions/confidentiality/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ymlee0919.github.io/digital-solutions/confidentiality/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://ymlee0919.github.io/digital-solutions/es/confidencialidad/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ymlee0919.github.io/digital-solutions/confidentiality/"/>
   </url>
   <url>
     <loc>https://ymlee0919.github.io/digital-solutions/es/confidencialidad/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ymlee0919.github.io/digital-solutions/confidentiality/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://ymlee0919.github.io/digital-solutions/es/confidencialidad/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ymlee0919.github.io/digital-solutions/confidentiality/"/>
